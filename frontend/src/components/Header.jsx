@@ -53,7 +53,7 @@ function Header({ navOpen, setNavOpen, scrolled }) {
     <header className="site-header" ref={headerRef}>
       <nav
         ref={navRef}
-        className={`nav glass-nav${navOpen ? ' is-open' : ''}${scrolled ? ' is-scrolled' : ''}`}
+        className={`nav site-nav${navOpen ? ' is-open' : ''}${scrolled ? ' is-scrolled' : ''}`}
         aria-label="Principal"
       >
         <a href="#topo" className="nav__brand" aria-label="WaveSync, início">

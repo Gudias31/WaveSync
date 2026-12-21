@@ -1,100 +1,70 @@
-import { GlobeIcon, FileTextIcon, MonitorIcon, CpuIcon, WrenchIcon } from './Icons'
+import { Layers, MonitorIcon, SmartphoneIcon, CpuIcon, GlobeIcon, WrenchIcon } from './Icons'
 
-/* "CMS headless" saiu de Desenvolvimento de Sites — não faz parte da entrega.
- *
- * Serviços divididos em núcleo (3) + também oferecemos (2): 5 cards de mesmo
- * peso visual forçavam autodiagnóstico antes do CTA. O núcleo é o que a
- * maioria dos visitantes procura; o resto continua visível, só não compete
- * de igual para igual com os três primeiros. */
-const coreServices = [
+const services = [
   {
-    icon: <GlobeIcon />,
-    title: 'Desenvolvimento de Sites',
+    icon: <Layers size={24} />,
+    title: 'Sistemas de gestão sob medida',
     description:
-      'Sites institucionais e corporativos com estrutura semântica, animações leves e infraestrutura escalável.',
-    meta: 'Inclui: domínio, HTTPS e analytics configurados',
-  },
-  {
-    icon: <FileTextIcon />,
-    title: 'Landing Pages',
-    description:
-      'Páginas de alta conversão com testes A/B, formulários inteligentes e integração com CRM e analytics.',
-    meta: 'Inclui: acompanhamento de conversões',
+      'Ferramentas internas para controle de processos, pedidos, estoque, financeiro e equipes, moldadas ao fluxo real da sua operação.',
+    meta: 'Inclui: levantamento completo da rotina',
   },
   {
     icon: <MonitorIcon />,
-    title: 'Sistemas Web',
+    title: 'Plataformas e painéis web',
     description:
-      'Dashboards, portais e SaaS com APIs seguras, RBAC e observabilidade desde o primeiro sprint.',
-    meta: 'Inclui: ambiente de homologação',
+      'Portais corporativos, áreas de clientes e painéis gerenciais claros para acompanhar indicadores e tomar decisões com agilidade.',
+    meta: 'Inclui: acesso organizado por perfil de uso',
   },
-]
-
-const alsoServices = [
+  {
+    icon: <SmartphoneIcon />,
+    title: 'Aplicativos desktop e mobile',
+    description:
+      'Soluções rápidas e confiáveis para o uso diário no computador ou no celular, mantendo sua equipe produtiva onde estiver.',
+    meta: 'Inclui: experiência adaptada a cada tela',
+  },
   {
     icon: <CpuIcon />,
-    title: 'Automação com IA',
+    title: 'Automações e integrações',
     description:
-      'Chatbots, assistentes internos e pipelines para reduzir tarefas repetidas no dia a dia da operação.',
-    meta: 'Inclui: levantamento do fluxo a automatizar',
+      'Eliminamos tarefas manuais repetitivas conectando processos, planilhas e sistemas que a sua empresa já utiliza.',
+    meta: 'Inclui: mapeamento dos fluxos prioritários',
+  },
+  {
+    icon: <GlobeIcon />,
+    title: 'Sites e páginas institucionais',
+    description:
+      'Presença digital profissional, leve e bem estruturada para apresentar sua marca, seus produtos e gerar novos contatos.',
+    meta: 'Inclui: identidade alinhada à sua marca',
   },
   {
     icon: <WrenchIcon />,
-    title: 'Manutenção e Suporte',
+    title: 'Evolução e acompanhamento',
     description:
-      'SLAs claros, monitoramento, atualizações de segurança e evolução contínua do produto após o go-live.',
-    meta: 'Inclui: canal direto após o lançamento',
+      'Suporte próximo após o lançamento, com melhorias contínuas e novas funcionalidades conforme o seu negócio cresce.',
+    meta: 'Inclui: canal direto com nossa equipe',
   },
 ]
 
 function Services() {
   return (
-    <section id="servicos" className="section section--services" aria-labelledby="services-title">
+    <section id="servicos" className="section section--tint" aria-labelledby="services-title">
       <div className="container">
         <header className="section__header reveal" data-reveal>
-          <h2 id="services-title" className="section__title">
-            O que desenvolvemos
-          </h2>
+          <h2 id="services-title" className="section__title">O que desenvolvemos</h2>
           <p className="section__lead">
-            Sites, landing pages e sistemas web, da definição do escopo ao suporte depois do lançamento.
+            Sistemas completos, plataformas, aplicativos, automações e sites — tudo projetado sob
+            medida para o jeito que a sua empresa trabalha.
           </p>
         </header>
-        <div className="services__grid">
-          {coreServices.map((service, index) => (
-            <article
-              key={service.title}
-              className="glass-card service-card reveal"
-              data-reveal
-              style={{ '--i': index }}
-            >
-              <span className="service-card__icon card-icon" aria-hidden="true">
-                {service.icon}
-              </span>
+        <div className="card-grid card-grid--services">
+          {services.map((service, index) => (
+            <article key={service.title} className="info-card service-card reveal" data-reveal style={{ '--i': index }}>
+              <div className="info-card__icon" aria-hidden="true">{service.icon}</div>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
               <p className="service-card__meta">{service.meta}</p>
-              <p className="service-card__meta">{service.meta}</p>
             </article>
           ))}
-        </div>
-        <div className="services__also">
-          <p className="services__also-label">Também oferecemos</p>
-          <div className="services__also-grid">
-            {alsoServices.map((service, index) => (
-              <article
-                key={service.title}
-                className="glass-card service-card reveal"
-                data-reveal
-                style={{ '--i': index + 3 }}
-              >
-                <span className="service-card__icon card-icon" aria-hidden="true">
-                  {service.icon}
-                </span>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </div>
     </section>

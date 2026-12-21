@@ -1,53 +1,41 @@
 import { InnovationIcon, PerformanceIcon, DesignIcon } from './Icons'
 
-/* Copy sem "resultados mensuráveis": mensurar implica publicar a medição, e não
- * há número publicado. O que está aqui descreve como o trabalho é feito. */
 const cards = [
   {
     icon: <InnovationIcon />,
-    title: 'Tecnologia atual',
+    title: 'Entendimento real da operação',
     description:
-      'React, Vite e APIs em Python, escolhidos pelo que o projeto precisa, não por moda.',
-  },
-  {
-    icon: <PerformanceIcon />,
-    title: 'Performance como requisito',
-    description:
-      'Imagens otimizadas, carregamento sob demanda e Core Web Vitals verificados antes de publicar.',
+      'Antes de desenhar qualquer tela, mergulhamos na sua rotina para entender gargalos, regras de negócio e prioridades.',
   },
   {
     icon: <DesignIcon />,
-    title: 'Design com sistema',
+    title: 'Design limpo e intuitivo',
     description:
-      'Tokens de cor, tipografia e espaçamento definidos no início, para que cada tela nova continue coerente.',
+      'Cada interface nasce com foco em clareza e facilidade de uso, sem poluição visual e alinhada à identidade da sua marca.',
+  },
+  {
+    icon: <PerformanceIcon />,
+    title: 'Parceria de ponta a ponta',
+    description:
+      'Você acompanha cada avanço de perto, com comunicação direta, prazos transparentes e suporte contínuo após a entrega.',
   },
 ]
 
 function About() {
   return (
-    <section id="sobre" className="section section--about" aria-labelledby="about-title">
-      <div className="container about__layout">
-        <header className="section__header about__intro reveal" data-reveal>
-          <h2 id="about-title" className="section__title">
-            Quem é a WaveSync
-          </h2>
+    <section id="sobre" className="section" aria-labelledby="about-title">
+      <div className="container">
+        <header className="section__header reveal" data-reveal>
+          <h2 id="about-title" className="section__title">Quem é a WaveSync</h2>
           <p className="section__lead">
-            Somos um estúdio de desenvolvimento web. Trabalhamos em contato direto com quem decide,
-            escrevemos o código do zero e entregamos o projeto documentado, do briefing ao deploy em
-            produção.
+            Somos um estúdio especializado em criar sistemas sob medida para empresas que precisam
+            organizar operações, ganhar agilidade e oferecer uma experiência digital bem-feita.
           </p>
         </header>
-        <div className="about__grid">
+        <div className="card-grid card-grid--three">
           {cards.map((card, index) => (
-            <article
-              key={card.title}
-              className="glass-card about__card reveal"
-              data-reveal
-              style={{ '--i': index }}
-            >
-              <div className="about__icon card-icon" aria-hidden="true">
-                {card.icon}
-              </div>
+            <article key={card.title} className="info-card reveal" data-reveal style={{ '--i': index }}>
+              <div className="info-card__icon" aria-hidden="true">{card.icon}</div>
               <h3>{card.title}</h3>
               <p>{card.description}</p>
             </article>

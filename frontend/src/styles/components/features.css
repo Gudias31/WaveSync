@@ -1,65 +1,61 @@
-/* Diferenciais: lista de itens com marca de verificação. */
-
 @layer components {
-  .section--features {
-    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgb(61 157 255 / 0.06), transparent);
-  }
-
   .features__list {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-4);
+    gap: 1.5rem;
+    align-items: stretch;
   }
 
   .feature-item {
     display: flex;
-    gap: var(--space-4);
+    gap: 1rem;
     align-items: flex-start;
-    padding: var(--space-5);
+    padding: 1.75rem;
+    height: 100%;
+    background: var(--paper-pure);
+    border: 1px solid var(--stroke);
+    border-radius: 16px;
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
   }
 
-  .feature-item__check {
+  .feature-item:hover {
+    border-color: rgb(0 176 224 / 0.45);
+    box-shadow: 0 16px 36px rgb(16 32 80 / 0.08);
+    transform: translateY(-2px);
+  }
+
+  .feature-item__mark {
     flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-    margin-top: 3px;
-    border-radius: var(--radius-xs);
-    background: var(--accent);
-    position: relative;
+    width: 10px;
+    height: 10px;
+    margin-top: 0.48em;
+    border-radius: 50%;
+    background: var(--cyan);
   }
 
-  .feature-item__check::after {
-    content: "";
-    position: absolute;
-    left: 6px;
-    top: 3px;
-    width: 6px;
-    height: 11px;
-    border: solid #fff;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
+  .feature-item__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
   }
 
   .feature-item strong {
     display: block;
-    margin-bottom: var(--space-1);
-    font-size: var(--fs-body);
+    font-size: 1.06rem;
+    line-height: 1.3;
+    color: var(--navy);
   }
 
-  /* Escopado em __text: o seletor antigo `.feature-item span` também casava com
-     `.feature-item__check`, que é um <span>. */
   .feature-item__text span {
     color: var(--text-muted);
-    font-size: var(--fs-card);
+    font-size: 0.95rem;
+    line-height: 1.6;
   }
 
+  /* 4 cards: symmetrical 2x2 on tablet and desktop */
   @media (min-width: 720px) {
     .features__list {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .feature-item--full {
-      grid-column: span 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 }

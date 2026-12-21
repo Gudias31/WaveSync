@@ -1,34 +1,23 @@
-/* Diferenciais.
- *
- * O lead antigo era comparativo ("Padrões que você esperaria de uma empresa de
- * tecnologia global"), o que convida a comparação em vez de descrever o que é
- * feito. Aqui cada item é uma prática concreta — e a de SEO técnico virou
- * literalmente verdade neste próprio site. */
 const features = [
   {
-    title: 'Design responsivo',
+    title: 'Interfaces pensadas para pessoas',
     description:
-      'O layout se adapta de celular a monitor largo, sem cortar texto nem exigir rolagem horizontal.',
+      'Visual limpo, hierarquia clara e fluxos objetivos para que sua equipe aprenda rápido e trabalhe sem atrito.',
   },
   {
-    title: 'Carregamento leve',
-    description: 'Imagens dimensionadas, código dividido e cache configurado para redes lentas.',
+    title: 'Consistência em cada tela',
+    description:
+      'Padrão visual bem definido de ponta a ponta, garantindo harmonia no computador, no tablet e no celular.',
   },
   {
-    title: 'SEO técnico',
+    title: 'Agilidade e confiabilidade',
     description:
-      'Estrutura semântica, metadados, dados estruturados e sitemap configurados no lançamento.',
+      'Sistemas leves, estáveis e preparados para lidar com a rotina real da operação sem travamentos.',
   },
   {
-    title: 'Segurança',
+    title: 'Contato direto e transparente',
     description:
-      'HTTPS, cabeçalhos de segurança, sanitização de entradas e segredos fora do repositório.',
-  },
-  {
-    title: 'Comunicação direta',
-    description:
-      'Você fala com quem escreve o código, sem intermediários, com retorno sobre cada etapa.',
-    full: true,
+      'Você conversa diretamente com quem projeta e conduz o seu projeto, sem intermediários nem surpresas.',
   },
 ]
 
@@ -38,21 +27,22 @@ function Features() {
       <div className="container">
         <header className="section__header reveal" data-reveal>
           <h2 id="features-title" className="section__title">
-            Por que nos escolher
+            Design e padrão de entrega
           </h2>
           <p className="section__lead">
-            Design responsivo, carregamento leve, SEO técnico, segurança e canal direto com quem programa.
+            Cuidamos dos detalhes que fazem um sistema ser agradável de usar hoje e confiável para
+            crescer amanhã.
           </p>
         </header>
         <ul className="features__list">
           {features.map((feature, index) => (
             <li
               key={feature.title}
-              className={`glass-card feature-item reveal${feature.full ? ' feature-item--full' : ''}`}
+              className="feature-item reveal"
               data-reveal
               style={{ '--i': index }}
             >
-              <span className="feature-item__check" aria-hidden="true"></span>
+              <span className="feature-item__mark" aria-hidden="true"></span>
               <div className="feature-item__text">
                 <strong>{feature.title}</strong>
                 <span>{feature.description}</span>

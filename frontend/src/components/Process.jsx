@@ -1,63 +1,44 @@
-/* Como trabalhamos.
- *
- * Cada etapa termina num "Resultado": algo concreto que o cliente recebe. É o
- * tipo de prova que não depende de citar cliente nenhum — descreve o método, e o
- * método é verificável na prática.
- */
-
 const steps = [
   {
-    title: 'Descoberta',
+    title: 'Diagnóstico',
     description:
-      'Conversamos sobre objetivo, público e conteúdo. Definimos escopo, prazo e o que entra (e o que não entra) no projeto.',
-    result: 'escopo e proposta por escrito.',
+      'Entendemos sua operação, objetivos e gargalos para definir exatamente o que o sistema precisa resolver.',
+    result: 'escopo, prazo e proposta por escrito.',
   },
   {
-    title: 'Design',
+    title: 'Design sob medida',
     description:
-      'Estrutura das páginas, hierarquia de conteúdo e interface aprovados antes de qualquer linha de código.',
-    result: 'layout aprovado das telas principais.',
+      'Desenhamos o fluxo e o visual das telas com foco em clareza e usabilidade, validando tudo com você antes de construir.',
+    result: 'telas e fluxos aprovados.',
   },
   {
-    title: 'Desenvolvimento',
+    title: 'Construção transparente',
     description:
-      'Implementação responsiva e semântica, com um ambiente de pré-visualização para você acompanhar a evolução.',
-    result: 'link de preview atualizado a cada entrega.',
+      'Avançamos em etapas organizadas, com prévias navegáveis para você acompanhar, testar e ajustar durante o caminho.',
+    result: 'entregas contínuas para validação.',
   },
   {
-    title: 'Publicação',
+    title: 'Implantação e evolução',
     description:
-      'Domínio, HTTPS, analytics e SEO técnico configurados. Revisão final em celular, tablet e desktop.',
-    result: 'site no ar, no seu domínio.',
-  },
-  {
-    title: 'Suporte',
-    description: 'Ajustes pós-lançamento, monitoramento e evolução conforme combinado.',
-    result: 'canal direto para mudanças e melhorias.',
+      'Colocamos o sistema em funcionamento junto com a sua equipe e seguimos por perto para dar suporte e evoluir o produto.',
+    result: 'operação rodando com acompanhamento.',
   },
 ]
 
 function Process() {
   return (
-    <section id="processo" className="section section--process" aria-labelledby="process-title">
+    <section id="processo" className="section" aria-labelledby="process-title">
       <div className="container">
         <header className="section__header reveal" data-reveal>
-          <h2 id="process-title" className="section__title">
-            Como trabalhamos
-          </h2>
+          <h2 id="process-title" className="section__title">Como trabalhamos</h2>
           <p className="section__lead">
-            Cada etapa termina com algo concreto para você aprovar, então o projeto não avança no
+            Cada etapa termina com algo concreto para você aprovar, então o projeto nunca avança no
             escuro.
           </p>
         </header>
         <ol className="process__list">
           {steps.map((step, index) => (
-            <li
-              key={step.title}
-              className="process-step reveal"
-              data-reveal
-              style={{ '--i': index }}
-            >
+            <li key={step.title} className="process-step reveal" data-reveal style={{ '--i': index }}>
               <span className="process-step__num" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>

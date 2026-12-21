@@ -1,49 +1,78 @@
-/* Superfícies de vidro compartilhadas por Sobre, Serviços, Diferenciais e CTA. */
-
 @layer components {
-  .glass-card {
-    border-radius: var(--radius-lg);
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .info-card {
+    background: var(--paper-pure);
     border: 1px solid var(--stroke);
-    background: var(--surface-1);
-    backdrop-filter: blur(var(--glass-blur));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    padding: var(--space-6);
-    box-shadow: none;
-    transition: border-color var(--dur-3) var(--ease-out);
+    border-radius: 16px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: 100%;
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
   }
 
-  .glass-card:hover {
-    border-color: var(--stroke-strong);
+  .info-card:hover {
+    border-color: rgb(0 176 224 / 0.45);
+    box-shadow: 0 16px 36px rgb(16 32 80 / 0.08);
+    transform: translateY(-2px);
   }
 
-  .glass-card-strong {
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--stroke-strong);
-    background: var(--surface-3);
-    backdrop-filter: blur(calc(var(--glass-blur) + 4px));
-    -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px));
-    padding: clamp(var(--space-7), 5vw, var(--space-10));
-    box-shadow: none;
-  }
-
-  /* Título e corpo têm UM tamanho cada, para todos os cards do site. Antes eram
-     três tamanhos de h3 (1.1 / 1.08 / 1.05rem) e quatro de corpo. */
-  .glass-card h3 {
-    font-size: var(--fs-h3);
-  }
-
-  .glass-card p {
-    margin: 0;
-    color: var(--text-muted);
-    font-size: var(--fs-card);
-  }
-
-  /* Quadrado de ícone dos cards. */
-  .card-icon {
+  .info-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
     display: grid;
     place-items: center;
-    border-radius: var(--radius-md);
-    color: var(--accent);
+    background: rgb(0 176 224 / 0.10);
+    color: var(--cyan-deep);
+    margin-bottom: 0.35rem;
     flex-shrink: 0;
+  }
+
+  .info-card h3 {
+    font-size: 1.12rem;
+    line-height: 1.25;
+  }
+
+  .info-card p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+
+  .service-card__meta {
+    margin-top: auto !important;
+    padding-top: 1rem;
+    border-top: 1px solid var(--stroke-faint);
+    font-size: 0.82rem !important;
+    color: var(--text-faint) !important;
+  }
+
+  /* 6 cards: 2x3 on tablet, 3x2 on desktop */
+  @media (min-width: 720px) {
+    .card-grid--services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* 3 cards: 3x1 from 900px up (zero orphan card on tablet) */
+  @media (min-width: 900px) {
+    .card-grid--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .card-grid--services {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 }

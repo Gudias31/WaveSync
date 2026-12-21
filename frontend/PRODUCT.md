@@ -32,8 +32,8 @@ Atendimento 100% remoto, em português. Fluxo de contato: o visitante conta o ob
 ## Brand Commitments
 
 - Nome: WaveSync Technology.
-- Logo em `assets/images/logo.png`.
-- Tokens de cor já definidos em `frontend/src/styles/tokens.css`: paleta escura (ink/paper), acento azul (`--accent`, `--blue-500`), gradiente WhatsApp em verde para o CTA de contato. Preservar esta identidade — o escopo confirmado é refinamento, não redesign.
+- Logo em `frontend/public/logo.png` (onda marinho `#102050` sobre transparência) e símbolo ciano `#00b0e0` da marca.
+- Identidade de 2026: landing em papel branco (`#f6f7fb`), marinho da placa para títulos e botões primários, ciano da onda para modelos 3D e acento. WhatsApp permanece verde. Redesign explícito: a paleta escura anterior não vale mais.
 
 ## Evidence on Hand
 

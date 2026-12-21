@@ -24,7 +24,9 @@ function Footer() {
               height="108"
               loading="lazy"
             />
-            <span className="footer__name">WaveSync Technology</span>
+            <span className="footer__name">
+              WaveSync<span className="footer__dot">.</span> Technology
+            </span>
           </div>
           <nav className="footer__nav" aria-label="Rodapé">
             {navLinks.map((link) => (

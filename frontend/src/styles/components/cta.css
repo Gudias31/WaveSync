@@ -1,31 +1,38 @@
-/* Banner de contato. */
-
 @layer components {
   .section--cta {
     padding-bottom: var(--space-11);
   }
 
   .cta-banner {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-7);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--navy);
+    color: var(--text-on-navy);
+    padding: clamp(var(--space-7), 5vw, var(--space-10));
   }
 
   .cta-banner__content {
+    position: relative;
     flex: 1 1 280px;
+    z-index: 1;
   }
 
   .cta-banner__title {
     margin: 0 0 var(--space-3);
     font-size: var(--fs-700);
     letter-spacing: var(--ls-tight);
+    color: var(--text-on-navy);
   }
 
   .cta-banner__text {
     margin: 0;
-    color: var(--text-muted);
+    color: rgb(246 247 251 / 0.82);
     max-width: var(--measure);
   }
 
@@ -40,11 +47,11 @@
     align-items: flex-start;
     gap: var(--space-3);
     font-size: var(--fs-card);
-    color: var(--text-secondary);
+    color: rgb(246 247 251 / 0.88);
   }
 
   .cta-banner__reassurance svg {
-    color: var(--accent);
+    color: var(--cyan);
     flex-shrink: 0;
     margin-top: 2px;
   }
@@ -52,10 +59,12 @@
   .cta-banner__hint {
     margin: var(--space-4) 0 0;
     font-size: var(--fs-meta);
-    color: var(--text-faint);
+    color: rgb(246 247 251 / 0.62);
   }
 
   .cta-banner__actions {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
@@ -70,7 +79,6 @@
     max-width: 100%;
   }
 
-  /* O e-mail é longo; quebra em telas estreitas em vez de estourar o botão. */
   .cta-banner__actions .btn--email span {
     font-size: clamp(0.78rem, 2.4vw, var(--fs-card));
     line-height: 1.25;

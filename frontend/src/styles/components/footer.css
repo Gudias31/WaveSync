@@ -1,12 +1,10 @@
-/* Rodapé. */
-
 @layer components {
   .site-footer {
     position: relative;
     z-index: var(--z-content);
-    border-top: 1px solid var(--stroke);
     padding: var(--space-8) var(--space-5) var(--space-9);
-    background: var(--color-bg-footer);
+    background: var(--navy-deep);
+    color: var(--text-on-navy);
   }
 
   .footer__inner {
@@ -27,16 +25,21 @@
     align-items: center;
     gap: var(--space-2);
     font-weight: 800;
+    color: var(--text-on-navy);
   }
 
-  /* Mesma correção do header: a onda 128x108 não é mais cortada num quadrado. */
   .footer__logo-img {
     width: 48px;
     height: auto;
-    aspect-ratio: 128 / 108;
+    aspect-ratio: 697 / 507;
     object-fit: contain;
     display: block;
     flex-shrink: 0;
+    filter: brightness(0) invert(1);
+  }
+
+  .footer__dot {
+    color: var(--cyan);
   }
 
   .footer__nav {
@@ -47,12 +50,12 @@
 
   .footer__nav a {
     font-size: var(--fs-card);
-    color: var(--text-muted);
+    color: rgb(246 247 251 / 0.7);
     transition: color var(--dur-2) var(--ease-out);
   }
 
   .footer__nav a:hover {
-    color: var(--text);
+    color: var(--text-on-navy);
   }
 
   .footer__bottom {
@@ -62,24 +65,24 @@
     justify-content: space-between;
     gap: var(--space-4);
     padding-top: var(--space-5);
-    border-top: 1px solid var(--stroke-faint);
+    border-top: 1px solid rgb(246 247 251 / 0.12);
   }
 
   .footer__rights {
     margin: 0;
     font-size: var(--fs-card);
-    color: var(--text-muted);
+    color: rgb(246 247 251 / 0.62);
   }
 
   .footer__contact {
     font-size: var(--fs-card);
-    color: var(--text-muted);
+    color: rgb(246 247 251 / 0.7);
     overflow-wrap: anywhere;
     transition: color var(--dur-2) var(--ease-out);
   }
 
   .footer__contact:hover {
-    color: var(--accent);
+    color: var(--cyan);
   }
 
   .footer__social {
@@ -93,8 +96,8 @@
     width: 40px;
     height: 40px;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--stroke);
-    color: var(--text-muted);
+    border: 1px solid rgb(246 247 251 / 0.18);
+    color: rgb(246 247 251 / 0.78);
     transition:
       color var(--dur-2),
       background var(--dur-2),
@@ -103,9 +106,9 @@
   }
 
   .footer__social a:hover {
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-color: var(--stroke-strong);
+    color: var(--cyan);
+    background: rgb(0 176 224 / 0.12);
+    border-color: rgb(0 176 224 / 0.4);
     transform: translateY(-2px);
   }
 }
